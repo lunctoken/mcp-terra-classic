@@ -1,4 +1,4 @@
-FROM python:3.15.2-slim-bookworm@sha256:96599df822d0e1c6bb700014a05c7f3c8cabc6e0f7ff3c4f9f69cee033b4b5d9 AS builder
+FROM python:3.15.3-slim-bookworm@sha256:703fe652e2a2e47adbeaad9e7513221004a80f013c7c2e01a5ddccf2854c43cc AS builder
 
 WORKDIR /app
 COPY pyproject.toml uv.lock README.md ./
@@ -8,7 +8,7 @@ RUN python -m pip install --no-cache-dir uv==0.13.8 \
     && UV_CACHE_DIR=/tmp/uv-cache uv sync --frozen --no-dev --no-editable \
     && rm -rf /tmp/uv-cache
 
-FROM python:3.15.2-slim-bookworm@sha256:96599df822d0e1c6bb700014a05c7f3c8cabc6e0f7ff3c4f9f69cee033b4b5d9
+FROM python:3.15.3-slim-bookworm@sha256:703fe652e2a2e47adbeaad9e7513221004a80f013c7c2e01a5ddccf2854c43cc
 WORKDIR /app
 COPY --from=builder /app/.venv /app/.venv
 COPY --from=builder /app/http_server.py /app/http_server.py
